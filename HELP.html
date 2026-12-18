@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mGear Rigging Toolkit — Help</title>
+<style>
+:root {
+  --bg: #2b2b2b;
+  --surface: #373737;
+  --card: #404040;
+  --text: #eeeeee;
+  --muted: #b0b0b0;
+  --accent: #69a47f;
+  --accent-hi: #9be0b5;
+  --border: #4d4d4d;
+  --code-bg: #232323;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 32px 20px 48px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+}
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+}
+header.hero {
+  background: linear-gradient(180deg, #333333 0%, #3d3d3d 100%);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 28px 20px;
+  text-align: center;
+  margin-bottom: 28px;
+}
+header.hero img {
+  max-width: 440px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 10px;
+}
+header.hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent-hi);
+  margin: 28px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+p { margin: 8px 0 12px; }
+ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+li { margin: 6px 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #ffffff;
+}
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+code, pre {
+  font: 12.5px/1.55 Consolas, "Cascadia Code", monospace;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: #e6e6e6;
+}
+code {
+  padding: 1px 6px;
+}
+pre {
+  padding: 12px 14px;
+  overflow-x: auto;
+  margin: 10px 0 14px;
+}
+pre code {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.kbd {
+  display: inline-block;
+  padding: 1px 7px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #4b4b4b;
+  border: 1px solid #222;
+  border-radius: 4px;
+  color: #fff;
+}
+.note {
+  background: var(--surface);
+  border-left: 3px solid var(--accent-hi);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 16px;
+  background: var(--surface);
+  border-radius: 6px;
+  overflow: hidden;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 13px;
+}
+th {
+  background: #313131;
+  color: var(--accent-hi);
+  font-weight: 600;
+}
+footer {
+  text-align: center;
+  color: #7d7d7d;
+  font-size: 12px;
+  margin-top: 36px;
+  padding-top: 14px;
+  border-top: 1px solid #3a3a3a;
+}
+footer a {
+  color: var(--accent-hi);
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <img src="mGearRiggingToolkit_splash.png" alt="mGear Rigging Toolkit">
+    <p>A Maya toolkit that streamlines mGear Shifter rig building, data-centric workflows, skinning, tooling and publishing.</p>
+  </header>
+
+  <h2>Install &amp; Launch</h2>
+  <ol>
+    <li>Drag <code>install_mGearRiggingToolkit_mod.py</code> into Maya's viewport from this folder.</li>
+    <li>Choose <b>Install</b> (or <b>Reinstall</b> / <b>Uninstall</b> if already installed). The installer creates a Maya module in <code>Documents/maya/modules/mGearRiggingToolkit</code>, writes <code>mGearRiggingToolkit.mod</code>, registers an auto-loading menu plug-in under <b>mGear &gt; Shifter &gt; mGear Rigging Toolkit</b>, and adds or updates the shelf button without modifying <code>userSetup.py</code>.</li>
+  </ol>
+  <p>Open the toolkit anytime from the shelf button, the <b>mGear &gt; Shifter</b> menu, or the Script Editor:</p>
+  <pre><code>import mGearRiggingToolkit
+mGearRiggingToolkit.show_mGear_tool()</code></pre>
+  <div class="note">Supports PySide6 (Maya 2023+) and PySide2. The window uses a dockable <code>workspaceControl</code> and remembers its floating position, size, and collapsed sections across sessions.</div>
+
+  <h2>Data-Centric Setup &amp; Pre-Build Options</h2>
+  <p>The top panel manages your project's data-centric folder, rig version, and automated pre-build steps:</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Rig Version</h3>
+      <p>Tracks the rig version string in Maya preferences and writes it to the scene's <code>guide.rig_version</code> attribute when set.</p>
+    </div>
+    <div class="card">
+      <h3>Select Folder</h3>
+      <p>Lists folders inside <code>MGEAR_SHIFTER_CUSTOMSTEP_PATH</code> and lets you click <span class="kbd">+ Create Project Folder</span> to scaffold <code>data/</code> and <code>scripts/</code> subfolders for the active Maya project.</p>
+    </div>
+    <div class="card">
+      <h3>Set Maya.env</h3>
+      <p>Pick your custom-step root directory and write <code>MGEAR_SHIFTER_CUSTOMSTEP_PATH</code> directly into your active <code>Maya.env</code> (restart Maya to apply).</p>
+    </div>
+    <div class="card">
+      <h3>Extract Controls</h3>
+      <p>When checked, automatically runs <b>Extract Controls</b> before <b>Build Rig from Guide</b> or <b>Rig to Guide</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Preserve ROM</h3>
+      <p>When checked, stores controller animation ROM before rebuilding or reversing to guide, and restores it after building.</p>
+    </div>
+    <div class="card">
+      <h3>Save Skinning</h3>
+      <p>When checked, saves skin weights to the <b>Active Data Folder</b> before building or reversing to guide.</p>
+    </div>
+  </div>
+
+  <h2>Tool Sections</h2>
+  <p>Each section header can be clicked to collapse or expand; its open/closed state is saved automatically.</p>
+  <table>
+    <thead>
+      <tr><th>Section</th><th>Tools &amp; Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Guides &amp; Rig Build</b></td>
+        <td>
+          <b>Shifter Guide Manager</b> — open mGear's guide manager.<br>
+          <b>Toggle Guide Visibility</b> — toggle visibility on the <code>guide</code> group.<br>
+          <b>Build Rig from Guide</b> — increment build counter, run checked pre-build steps, build the rig, and restore ROM if enabled.<br>
+          <b>Rig to Guide</b> — run checked pre-build steps and return to the guide state.<br>
+          <b>Export Guide Template</b> — export the scene's <code>guide</code> to <code>data/guide/&lt;rig_name&gt;.sgt</code> inside the active Data Centric folder.
+        </td>
+      </tr>
+      <tr>
+        <td><b>Controls &amp; Components</b></td>
+        <td>
+          <b>Extract Controls</b>, <b>Select Shape</b>, <b>Component Settings</b>, <b>Duplicate Component</b>, and <b>Duplicate Component Symmetry</b>.
+        </td>
+      </tr>
+      <tr>
+        <td><b>Mirror Controls</b></td>
+        <td>
+          <b>Mirror Control Tool</b> — open mGear's control symmetry tool.<br>
+          <b>Mirror Selected Control</b> — mirror the currently selected controls.
+        </td>
+      </tr>
+      <tr>
+        <td><b>Skinning</b></td>
+        <td>
+          <b>Save Skinning</b> — export skin weights to the active Data Centric folder.<br>
+          <b>Save Skinning As</b> — pick a custom folder to export skin weights.<br>
+          <b>Skin Weights Mirror</b> — mirror skin weights on the selected mesh.<br>
+          <b>brSmoothWeights</b> — activate the brSmoothWeights brush tool.
+        </td>
+      </tr>
+      <tr>
+        <td><b>Animation / ROM</b></td>
+        <td>
+          <b>Store animation ROM</b> — capture keyed/animated controller curves from <code>&lt;rig_name&gt;_controllers_grp</code>.<br>
+          <b>Restore animation ROM</b> — reapply the stored ROM animation back onto the rig controls.
+        </td>
+      </tr>
+      <tr>
+        <td><b>Animpicker</b></td>
+        <td>
+          <b>Animpicker</b> — open the Animpicker in user mode.<br>
+          <b>Edit Animpicker</b> — open the Animpicker in edit mode.
+        </td>
+      </tr>
+      <tr>
+        <td><b>Utilities</b></td>
+        <td>
+          <b>Visibility Tool</b> — launch <code>mgear_visibility_tool</code>.<br>
+          <b>Combine BindPose Tool</b> — consolidate bind poses into a single bindPose node.<br>
+          <b>RBF Manager</b> — open mGear's RBF Manager.<br>
+          <b>Geometry Group</b> — organize geometry into the rig's <code>geometry</code> group.<br>
+          <b>Host UI Tool</b> — assign or create UI host attributes from a prompt.<br>
+          <b>Floor and Lights Toggle</b> — toggle reference floor/checker and viewport lighting.<br>
+          <b>Validate Duplicate Joint Names</b> — check the scene for duplicate joint names.
+        </td>
+      </tr>
+      <tr>
+        <td><b>Publish Rig</b></td>
+        <td>
+          <b>Publish Rig</b> — prepares the rig for delivery by parenting <code>geometry</code> under the rig, cleaning up remaining scene items, and exporting a Maya ASCII rig file.
+        </td>
+      </tr>
+      <tr>
+        <td><b>Info</b></td>
+        <td>
+          <b>Help</b> — opens this documentation in your default web browser.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>© 2026 <a href="https://milio-serrano.gumroad.com/" target="_blank">Milio Serrano</a> — mGear Rigging Toolkit</footer>
+</div>
+</body>
+</html>

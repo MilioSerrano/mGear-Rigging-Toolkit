@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+*.psd
+v0/
+v1.0/
+v1_installer_custom/
+Font/
